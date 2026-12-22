@@ -159,7 +159,10 @@
                     <div class="w-10 h-10 rounded-full bg-parchment border-2 border-espresso flex items-center justify-center text-xl shrink-0">🥚</div>
                     <div class="min-w-0">
                         <h1 class="text-base font-extrabold text-espresso truncate leading-tight">Arıbaş Çiftliği</h1>
-                        <div class="flex items-center gap-1.5 flex-wrap"><p class="text-[11px] text-honey font-bold truncate" id="adminDateText">Yönetici Paneli</p><span id="adminSyncBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-amber-100 text-honey border-amber-300">Yerel Mod</span></div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <p class="text-[11px] text-honey font-bold truncate" id="adminDateText">Yönetici Paneli</p>
+                            <span id="adminSyncBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-amber-100 text-honey border-amber-300">Yerel Mod</span>
+                        </div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -248,142 +251,4 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Varsayılan Koli (30'lu) Fiyatı (₺)</label>
-                                <input type="number" id="setPrice" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-stone-600 uppercase mb-1">WhatsApp Numarası</label>
-                                <input type="tel" id="setWhatsapp" required placeholder="5059906801" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">IBAN Bilgisi (Müşteri Portalında Görünür)</label>
-                            <input type="text" id="setIban" placeholder="TR00 0000 0000 0000 0000 0000 00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-mono text-sm font-bold focus:ring-2 focus:ring-olive outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Yönetici Giriş PIN (En az 4 hane)</label>
-                            <input type="text" id="setAdminPin" inputmode="numeric" maxlength="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
-                        </div>
-                        <button type="submit" class="touch-btn w-full rounded-2xl bg-olive hover:bg-olive-hover text-white font-bold text-sm shadow">Ayarları Kaydet</button>
-                    </form>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-3">
-                    <h2 class="text-base font-extrabold text-espresso flex items-center gap-2">
-                        <i class="ph-fill ph-file-xls text-olive text-xl"></i> Excel / CSV Raporları
-                    </h2>
-                    <p class="text-xs text-stone-500">Raporlar Türkçe karakter uyumlu (UTF-8 BOM) olarak indirilir ve doğrudan Excel'de açılır.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button onclick="exportDailyCSV()" class="touch-btn rounded-2xl bg-olive-light text-olive border border-lime-300 font-bold text-sm flex items-center justify-center gap-2 hover:bg-lime-200 transition">
-                            <i class="ph-bold ph-truck text-lg"></i> Günlük Dağıtım Raporu CSV
-                        </button>
-                        <button onclick="exportAccountsCSV()" class="touch-btn rounded-2xl bg-honey-light text-honey border border-amber-300 font-bold text-sm flex items-center justify-center gap-2 hover:bg-amber-200 transition">
-                            <i class="ph-bold ph-book-open-text text-lg"></i> Cari Bakiye Listesi CSV
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-2.5">
-                    <h3 class="text-sm font-extrabold text-espresso">Gün Sonu / Yeni Gün</h3>
-                    <p class="text-xs text-stone-500">Bugünkü teslimat işaretleri ve kırık sayıları sıfırlanır; tüm müşteri cari borçları ve sipariş geçmişi korunur.</p>
-                    <button onclick="startNewDay()" class="touch-btn w-full rounded-2xl bg-parchment hover:bg-amber-100 text-espresso border border-amber-300 font-bold text-sm">
-                        Yeni Güne Başla (Borçları Koru)
-                    </button>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 border border-emerald-200 card-shadow space-y-3">
-                    <h3 class="text-base font-extrabold text-espresso flex items-center gap-2">
-                        <i class="ph-fill ph-cloud-check text-olive text-xl"></i> Canlı Ortak Veritabanı (Müşterilerle Senkron)
-                    </h3>
-                    <p class="text-xs text-stone-600">Firebase Realtime Database URL'si veya JSONBin endpoint girerek müşterilerinle aynı anda canlı takip yapabilirsin.</p>
-                    <form onsubmit="saveLiveSyncConfig(event)" class="space-y-2.5">
-                        <input type="url" id="syncEndpoint" placeholder="https://...firebaseio.com/aribas veya JSONBin URL" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono outline-none focus:ring-2 focus:ring-olive">
-                        <div class="grid grid-cols-2 gap-2">
-                            <input type="password" id="syncApiKey" placeholder="API / Master Key (opsiyonel)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm outline-none focus:ring-2 focus:ring-olive">
-                            <input type="number" id="syncPollSec" min="4" max="60" value="8" placeholder="Yenileme (sn)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold outline-none focus:ring-2 focus:ring-olive">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="submit" class="touch-btn rounded-2xl bg-olive text-white font-bold text-sm">Canlı Bağlantıyı Kaydet</button>
-                            <button type="button" onclick="pullCloudState(false)" class="touch-btn rounded-2xl bg-parchment text-espresso border border-amber-300 font-bold text-sm">Şimdi Çek</button>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-2.5">
-                    <h3 class="text-sm font-extrabold text-espresso">Kalıcı Yedek (JSON)</h3>
-                    <p class="text-xs text-stone-500">Tarayıcı/önizleme temizlense bile tüm müşterileri, siparişleri ve cari bakiyeleri tek tıkla geri yükleyebilirsin.</p>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportBackupJSON()" class="touch-btn rounded-2xl bg-espresso text-cream font-bold text-sm flex items-center justify-center gap-1.5">
-                            <i class="ph-bold ph-download-simple text-lg"></i> Yedek İndir
-                        </button>
-                        <label class="touch-btn rounded-2xl bg-parchment hover:bg-amber-100 text-espresso border border-amber-300 font-bold text-sm flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="ph-bold ph-upload-simple text-lg"></i> Yedek Yükle
-                            <input type="file" accept="application/json,.json" onchange="importBackupJSON(event)" class="hidden">
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-amber-200 shadow-[0_-4px_20px_rgba(59,35,20,0.08)]">
-            <div class="max-w-3xl mx-auto px-1.5 py-2 grid grid-cols-4 gap-1">
-                <button onclick="switchAdminTab('route')" id="navAdminRoute"
-                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition bg-parchment text-espresso font-bold">
-                    <i class="ph-fill ph-truck text-xl leading-none"></i>
-                    <span class="text-[10px] sm:text-[11px] mt-1">Dağıtım Rotası</span>
-                </button>
-                <button onclick="switchAdminTab('orders')" id="navAdminOrders"
-                    class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
-                    <span id="navOrdersBadge" class="hidden absolute top-1 right-2 sm:right-8 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
-                    <i class="ph-fill ph-bell-ringing text-xl leading-none"></i>
-                    <span class="text-[10px] sm:text-[11px] mt-1">Gelen Siparişler</span>
-                </button>
-                <button onclick="switchAdminTab('accounts')" id="navAdminAccounts"
-                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
-                    <i class="ph-fill ph-book-open-text text-xl leading-none"></i>
-                    <span class="text-[10px] sm:text-[11px] mt-1">Cari Hesaplar</span>
-                </button>
-                <button onclick="switchAdminTab('settings')" id="navAdminSettings"
-                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
-                    <i class="ph-fill ph-gear text-xl leading-none"></i>
-                    <span class="text-[10px] sm:text-[11px] mt-1">Ayarlar & Rapor</span>
-                </button>
-            </div>
-        </nav>
-    </div>
-
-    <!-- ==================== 3. MÜŞTERİ SİPARİŞ PORTALI ==================== -->
-    <div id="customerPanel" class="hidden min-h-screen pb-14">
-        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm">
-            <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-10 h-10 rounded-full bg-parchment border-2 border-olive flex items-center justify-center text-xl shrink-0">🥚</div>
-                    <div class="min-w-0">
-                        <h1 class="text-base font-extrabold text-espresso truncate" id="custPanelName">Müşteri Adı</h1>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <p class="text-[11px] text-olive font-bold truncate" id="custPanelMeta">Arıbaş Çiftliği Müşteri Portalı</p>
-                            <span id="custSyncBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-amber-100 text-honey border-amber-300">Yerel Mod</span>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="logout()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-parchment text-espresso hover:bg-amber-100 text-xs font-bold shrink-0">
-                    <i class="ph-bold ph-sign-out text-base"></i> Çıkış
-                </button>
-            </div>
-        </header>
-
-        <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
-            <section class="rounded-3xl p-5 text-cream shadow-lg bg-gradient-to-br from-olive to-espresso">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <div class="text-[11px] font-bold text-lime-200 uppercase tracking-wide">Güncel Borç Bakiyeniz</div>
-                        <div class="text-3xl font-extrabold mt-1" id="custPanelBalance">0 ₺</div>
-                    </div>
-                    <span id="custPanelBalanceBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 backdrop-blur">Bakiye Sıfır</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-lime-100 font-medium">
-                    <span id="custLastDeliveryText">Son teslimat: Henüz yok</span>
-                    <span id="custUnitPriceText">1 Koli = 180 ₺</span>
-                </div>
-            </section>
-
-            <section class="
+                                <input type="number" id="setPrice" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:
