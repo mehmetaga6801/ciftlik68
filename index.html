@@ -14,9 +14,9 @@
           colors: {
             cream: "#FAF5E9",
             espresso: "#3B2314",
-            olive: "#4D6B3C",
-            "olive-hover": "#3D562F",
-            honey: "#C97A1E",
+            olive: "#577B3E",
+            "olive-hover": "#466532",
+            honey: "#D68227",
             mint: "#17B890"
           }
         }
@@ -25,718 +25,421 @@
   </script>
 </head>
 <body class="min-h-screen bg-cream text-espresso antialiased">
-  <!-- GİRİŞ EKRANI (Fotoğraftaki tasarım) -->
-  <div id="gateScreen" class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-8">
-    <div class="rounded-[28px] border border-amber-200/90 bg-white/95 p-6 shadow-xl">
-      <!-- Logo & Başlık -->
-      <div class="flex flex-col items-center text-center">
-        <div class="flex h-24 w-24 items-center justify-center rounded-full border-4 border-amber-700/80 bg-cream shadow-md">
-          <svg viewBox="0 0 80 80" class="h-16 w-16" aria-hidden="true">
-            <ellipse cx="40" cy="43" rx="20" ry="25" fill="#E69A38" stroke="#4D2C16" stroke-width="3.5" />
-            <ellipse cx="34" cy="34" rx="5" ry="9" transform="rotate(-18 34 34)" fill="#F9D59B" opacity="0.7" />
+  <div class="mx-auto max-w-6xl px-3 pb-24 pt-3 sm:px-5">
+    <!-- Üst Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200/80 bg-white/90 px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-amber-700/70 bg-cream">
+          <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true">
+            <ellipse cx="32" cy="35" rx="15" ry="20" fill="#E69A38" stroke="#4D2C16" stroke-width="3" />
           </svg>
         </div>
-        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-espresso">Arıbaş Çiftliği</h1>
-        <div class="mt-1 text-xs font-extrabold uppercase tracking-[0.22em] text-amber-800">Nam-ı Diğer Mehmet Ağa</div>
-        <p class="mt-1.5 text-sm italic text-stone-500">"Kökleri geçmişte, dalları gelecekte."</p>
-      </div>
-
-      <!-- Sekmeler -->
-      <div class="mt-6 grid grid-cols-2 rounded-2xl bg-stone-100 p-1.5">
-        <button type="button" id="gateTabCustomer" onclick="switchGateTab('customer')"
-          class="rounded-xl bg-olive py-2.5 text-sm font-bold text-white shadow-sm transition">
-          Müşteri Sipariş
-        </button>
-        <button type="button" id="gateTabAdmin" onclick="switchGateTab('admin')"
-          class="rounded-xl py-2.5 text-sm font-bold text-stone-600 transition hover:text-espresso">
-          Yönetici Girişi
-        </button>
-      </div>
-
-      <!-- Müşteri Giriş Formu -->
-      <div id="gateCustomerBox" class="mt-5 space-y-3">
-        <label for="gateLookupInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
-          Telefon veya Ad Soyad
-        </label>
-        <input id="gateLookupInput" type="text" placeholder="Örn: 0532 111 22 33 veya Yıldız"
-          onkeydown="if(event.key==='Enter') enterCustomerPortal()"
-          class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm outline-none focus:border-olive focus:ring-2 focus:ring-olive/30" />
-
-        <button type="button" onclick="enterCustomerPortal()"
-          class="w-full rounded-xl bg-olive py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-olive-hover active:scale-[0.99]">
-          → Müşteri Sipariş Portalı
-        </button>
-
-        <button type="button" onclick="toggleRegisterBox()"
-          class="w-full rounded-xl border border-amber-200 bg-cream py-3 text-sm font-bold text-amber-800 transition hover:bg-amber-50">
-          + Yeni Müşteri Kaydı
-        </button>
-
-        <!-- Yeni Müşteri Kayıt Kutusu -->
-        <div id="registerBox" class="hidden space-y-2.5 rounded-2xl border border-amber-200 bg-cream p-4">
-          <div class="text-xs font-extrabold text-espresso">Yeni Müşteri Oluştur</div>
-          <input id="regNameInput" type="text" placeholder="Ad Soyad (Örn: Yıldız Hanım)"
-            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm outline-none" />
-          <input id="regPhoneInput" type="tel" inputmode="tel" placeholder="Telefon (Örn: 0532 111 22 33)"
-            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm outline-none" />
-          <input id="regAddressInput" type="text" placeholder="Mahalle / Teslimat Adresi"
-            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm outline-none" />
-          <button type="button" onclick="registerNewCustomer()"
-            class="w-full rounded-xl bg-espresso py-2.5 text-xs font-extrabold text-white hover:bg-stone-800">
-            Kaydet ve Portala Gir
-          </button>
+        <div>
+          <div class="text-lg font-extrabold leading-tight text-espresso">Arıbaş Çiftliği</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="todayLabel" class="font-semibold text-stone-500">22 Aralık Salı</span>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+              Yerel Mod (Bulut Bağlı Değil)
+            </span>
+          </div>
         </div>
-
-        <p id="gateMsg" class="min-h-[18px] text-center text-xs font-bold text-red-600"></p>
       </div>
 
-      <!-- Yönetici PIN Formu -->
-      <div id="gateAdminBox" class="mt-5 hidden space-y-3">
-        <label for="gatePinInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
-          Yönetici PIN Kodu
-        </label>
-        <input id="gatePinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (1234)"
-          onkeydown="if(event.key==='Enter') enterAdminPortal()"
-          class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm outline-none focus:border-olive focus:ring-2 focus:ring-olive/30" />
-        <button type="button" onclick="enterAdminPortal()"
-          class="w-full rounded-xl bg-espresso py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-stone-800">
-          Yönetici Panelini Aç
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openNewStopModal()"
+          class="rounded-xl bg-olive px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-olive-hover">
+          + Yeni Durak
         </button>
-        <p id="gateAdminMsg" class="min-h-[18px] text-center text-xs font-bold text-red-600"></p>
+        <button type="button" onclick="lockAdmin()" title="PIN Kilitle"
+          class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50">
+          ↪
+        </button>
+      </div>
+    </header>
+
+    <!-- 5 Özet Kart -->
+    <section class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+      <div class="rounded-xl bg-honey px-3.5 py-3 text-white shadow-sm">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide opacity-90">Toplam Cari Alacak</div>
+        <div id="kpiReceivable" class="mt-0.5 text-xl font-extrabold">0 ₺</div>
+        <div id="kpiDebtors" class="text-[11px] opacity-90">0 borçlu</div>
+      </div>
+      <div class="rounded-xl bg-amber-500 px-3.5 py-3 text-white shadow-sm">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide opacity-90">Toplam Yük</div>
+        <div id="kpiBoxes" class="mt-0.5 text-xl font-extrabold">0 koli</div>
+        <div id="kpiEggs" class="text-[11px] opacity-90">0 yumurta</div>
+      </div>
+      <div class="rounded-xl bg-olive px-3.5 py-3 text-white shadow-sm">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide opacity-90">Teslim Durak</div>
+        <div id="kpiDelivered" class="mt-0.5 text-xl font-extrabold">0/0</div>
+        <div id="kpiRemaining" class="text-[11px] opacity-90">0 kaldı</div>
+      </div>
+      <div class="rounded-xl bg-amber-600 px-3.5 py-3 text-white shadow-sm">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide opacity-90">Günlük Tahsilat</div>
+        <div id="kpiCollected" class="mt-0.5 text-xl font-extrabold">0 ₺</div>
+        <div id="kpiPendingAmt" class="text-[11px] opacity-90">Bekleyen: 0 ₺</div>
+      </div>
+      <div class="col-span-2 rounded-xl bg-rose-500 px-3.5 py-3 text-white shadow-sm sm:col-span-1">
+        <div class="text-[10px] font-extrabold uppercase tracking-wide opacity-90">Kırık Yumurta</div>
+        <div id="kpiBroken" class="mt-0.5 text-xl font-extrabold">0 adet</div>
+        <div class="text-[11px] opacity-90">Bugün</div>
+      </div>
+    </section>
+
+    <!-- SEKME 1: DAĞITIM ROTASI -->
+    <main id="tabRoute" class="mt-3 space-y-3">
+      <div class="relative">
+        <input id="routeSearch" type="text" oninput="renderRoute()" placeholder="Müşteri veya mahalle ara..."
+          class="w-full rounded-xl border border-amber-200 bg-white px-4 py-3 text-sm outline-none focus:border-olive focus:ring-2 focus:ring-olive/20" />
       </div>
 
-      <!-- WhatsApp İletişim -->
-      <a href="https://wa.me/905059906801" target="_blank" rel="noopener noreferrer"
-        class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-mint py-3 text-sm font-extrabold text-white shadow-sm transition hover:opacity-95">
-        WhatsApp İletişim (5059906801)
-      </a>
+      <div id="stopsContainer" class="space-y-3"></div>
+    </main>
+
+    <!-- SEKME 2: GELEN SİPARİŞLER -->
+    <section id="tabOrders" class="mt-3 hidden space-y-3 rounded-2xl border border-amber-200 bg-white p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold">Gelen Siparişler (Müşteri Telefon Girişi)</h2>
+        <div class="flex gap-2">
+          <input id="custOrderPhone" type="tel" placeholder="Telefon (05xx...)"
+            class="rounded-xl border border-stone-300 px-3 py-1.5 text-xs outline-none" />
+          <input id="custOrderName" type="text" placeholder="Müşteri Adı"
+            class="rounded-xl border border-stone-300 px-3 py-1.5 text-xs outline-none" />
+          <input id="custOrderQty" type="number" min="1" value="1"
+            class="w-20 rounded-xl border border-stone-300 px-2 py-1.5 text-xs outline-none" />
+          <button type="button" onclick="addCustomerOrder()"
+            class="rounded-xl bg-olive px-3 py-1.5 text-xs font-extrabold text-white">Sipariş Ekle</button>
+        </div>
+      </div>
+      <div id="ordersList" class="space-y-2 text-sm"></div>
+    </section>
+
+    <!-- SEKME 3: CARİ HESAPLAR -->
+    <section id="tabCari" class="mt-3 hidden space-y-3 rounded-2xl border border-amber-200 bg-white p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold">Cari Hesaplar</h2>
+        <div class="flex gap-2">
+          <select id="cariStopSelect" class="rounded-xl border border-stone-300 bg-cream px-3 py-1.5 text-xs font-bold"></select>
+          <input id="cariAmountInput" type="number" min="1" placeholder="Tutar (₺)"
+            class="w-28 rounded-xl border border-stone-300 px-3 py-1.5 text-xs outline-none" />
+          <button type="button" onclick="recordCariPayment()"
+            class="rounded-xl bg-honey px-3.5 py-1.5 text-xs font-extrabold text-white">Tahsilat İşle</button>
+        </div>
+      </div>
+      <div id="cariList" class="space-y-2 text-sm"></div>
+    </section>
+
+    <!-- SEKME 4: AYARLAR & RAPOR -->
+    <section id="tabSettings" class="mt-3 hidden space-y-4 rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold">Ayarlar &amp; Rapor</h2>
+          <p class="text-xs text-stone-500">Yönetici PIN: 1234 · Koli fiyatı: 180 ₺</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportCsv()" class="rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold">CSV İndir</button>
+          <button type="button" onclick="exportJson()" class="rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold">JSON Yedek</button>
+          <label class="cursor-pointer rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold">
+            JSON Geri Yükle
+            <input type="file" accept="application/json" onchange="importJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Alt Navigasyon Barı -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-amber-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto grid max-w-4xl grid-cols-4">
+      <button type="button" id="navRoute" onclick="switchTab('route')"
+        class="flex flex-col items-center py-2.5 text-[11px] font-extrabold text-olive">
+        <span>🚚</span>
+        <span>Dağıtım Rotası</span>
+      </button>
+      <button type="button" id="navOrders" onclick="switchTab('orders')"
+        class="flex flex-col items-center py-2.5 text-[11px] font-bold text-stone-500">
+        <span>🔔</span>
+        <span>Gelen Siparişler</span>
+      </button>
+      <button type="button" id="navCari" onclick="switchTab('cari')"
+        class="flex flex-col items-center py-2.5 text-[11px] font-bold text-stone-500">
+        <span>📒</span>
+        <span>Cari Hesaplar</span>
+      </button>
+      <button type="button" id="navSettings" onclick="switchTab('settings')"
+        class="flex flex-col items-center py-2.5 text-[11px] font-bold text-stone-500">
+        <span>⚙️</span>
+        <span>Ayarlar &amp; Rapor</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Yeni Durak Modal -->
+  <div id="newStopModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl space-y-3">
+      <h3 class="text-base font-extrabold">Yeni Dağıtım Durağı</h3>
+      <input id="stopNameInput" type="text" placeholder="Müşteri / İşletme Adı" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+      <input id="stopAddrInput" type="text" placeholder="Mahalle / Adres (Örn: Ereğli Kapı Mah., Aksaray)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+      <input id="stopPhoneInput" type="tel" placeholder="Telefon (05xx...)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="stopBoxesInput" type="number" min="1" value="2" placeholder="Koli Adedi" class="rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+        <input id="stopBalanceInput" type="number" min="0" value="0" placeholder="Eski Bakiye (₺)" class="rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeNewStopModal()" class="rounded-xl border border-stone-300 px-4 py-2 text-xs font-bold">İptal</button>
+        <button type="button" onclick="saveNewStop()" class="rounded-xl bg-olive px-4 py-2 text-xs font-extrabold text-white">Kaydet</button>
+      </div>
     </div>
   </div>
 
-  <!-- MÜŞTERİ PORTALI -->
-  <div id="customerPortal" class="mx-auto hidden max-w-2xl space-y-4 px-4 py-6 pb-16">
-    <header class="flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-amber-200 bg-white p-4 shadow-sm">
-      <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-honey">Müşteri Sipariş Portalı</div>
-        <h2 id="portalCustName" class="text-xl font-extrabold"></h2>
-        <p id="portalCustMeta" class="text-xs text-stone-500"></p>
-      </div>
-      <button type="button" onclick="backToGate()"
-        class="rounded-xl border border-stone-300 bg-cream px-3.5 py-2 text-xs font-bold hover:bg-amber-50">
-        ← Giriş Ekranı
-      </button>
-    </header>
-
-    <!-- Cari Durum -->
-    <section class="grid grid-cols-3 gap-3">
-      <div class="rounded-2xl border border-amber-200 bg-white p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold text-stone-500">Toplam Borç</div>
-        <div id="portalDebt" class="text-lg font-extrabold">0 ₺</div>
-      </div>
-      <div class="rounded-2xl border border-emerald-200 bg-white p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold text-emerald-700">Ödenen</div>
-        <div id="portalPaid" class="text-lg font-extrabold text-emerald-800">0 ₺</div>
-      </div>
-      <div class="rounded-2xl border border-red-200 bg-white p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold text-red-700">Kalan Bakiye</div>
-        <div id="portalBalance" class="text-lg font-extrabold text-red-800">0 ₺</div>
-      </div>
-    </section>
-
-    <!-- Yeni Sipariş -->
-    <section class="rounded-3xl border border-amber-200 bg-white p-5 shadow-sm space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold">Yeni Yumurta Siparişi</h3>
-        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold">30'lu Koli · 180 ₺</span>
-      </div>
-      <div class="flex items-center justify-between rounded-2xl border border-amber-200 bg-cream p-4">
-        <div>
-          <div class="text-sm font-extrabold">Koli / Viyol (30'lu)</div>
-          <div class="text-xs text-stone-500"><span id="orderEggCount">30</span> adet taze yumurta</div>
-        </div>
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="changeOrderQty(-1)"
-            class="h-11 w-11 rounded-xl border border-stone-300 bg-white text-xl font-extrabold">-</button>
-          <span id="orderQtyText" class="w-8 text-center text-2xl font-extrabold">1</span>
-          <button type="button" onclick="changeOrderQty(1)"
-            class="h-11 w-11 rounded-xl bg-honey text-xl font-extrabold text-white">+</button>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <select id="orderPrefDay" class="rounded-xl border border-stone-300 bg-white px-3 py-3 text-sm font-semibold">
-          <option value="Bugün">Bugün</option>
-          <option value="Yarın" selected>Yarın</option>
-          <option value="Pazartesi">Pazartesi</option>
-          <option value="Çarşamba">Çarşamba</option>
-          <option value="Cuma">Cuma</option>
-          <option value="Cumartesi">Cumartesi</option>
-        </select>
-        <input id="orderNote" type="text" placeholder="Teslimat notu (opsiyonel)"
-          class="rounded-xl border border-stone-300 px-3.5 py-3 text-sm outline-none" />
-      </div>
-      <div class="flex items-center justify-between border-t border-stone-100 pt-3">
-        <div>
-          <div class="text-xs text-stone-500">Toplam Tutar</div>
-          <div id="orderTotalAmount" class="text-2xl font-extrabold">180 ₺</div>
-        </div>
-        <button type="button" onclick="submitCustomerOrder()"
-          class="rounded-2xl bg-olive px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-olive-hover">
-          Sipariş Ver
-        </button>
-      </div>
-    </section>
-
-    <!-- Siparişlerim & Cari -->
-    <section class="rounded-3xl border border-amber-200 bg-white p-5 shadow-sm space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-extrabold">Siparişlerim &amp; Cari Hareketlerim</h3>
-        <button type="button" onclick="sendCustomerWhatsApp()"
-          class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700">
-          WhatsApp'a Bildir
-        </button>
-      </div>
-      <div id="portalOrdersList" class="space-y-2 text-sm"></div>
-      <div id="portalLedgerList" class="space-y-1.5 pt-2 text-xs"></div>
-    </section>
-  </div>
-
-  <!-- YÖNETİCİ PANELİ -->
-  <div id="adminPortal" class="mx-auto hidden max-w-4xl space-y-4 px-4 py-6 pb-16">
-    <header class="flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-amber-200 bg-white p-4 shadow-sm">
-      <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-honey">Arıbaş Çiftliği</div>
-        <h2 class="text-xl font-extrabold">Yönetici Paneli · Müşteri &amp; Cari Defteri</h2>
-        <p id="adminMetaText" class="text-xs text-stone-500"></p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="exportCariCsv()"
-          class="rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold hover:bg-stone-50">Cari CSV</button>
-        <button type="button" onclick="exportBackupJson()"
-          class="rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold hover:bg-stone-50">JSON Yedek</button>
-        <label class="cursor-pointer rounded-xl border border-stone-300 px-3 py-2 text-xs font-bold hover:bg-stone-50">
-          JSON Geri Yükle
-          <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
-        </label>
-        <button type="button" onclick="backToGate()"
-          class="rounded-xl bg-espresso px-3.5 py-2 text-xs font-bold text-white">Çıkış</button>
-      </div>
-    </header>
-
-    <!-- Özet -->
-    <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="rounded-2xl border border-amber-200 bg-white p-3.5">
-        <div class="text-[11px] font-bold text-stone-500">Toplam Koli</div>
-        <div id="admKpiBoxes" class="text-xl font-extrabold">0</div>
-      </div>
-      <div class="rounded-2xl border border-amber-200 bg-white p-3.5">
-        <div class="text-[11px] font-bold text-stone-500">Toplam Borç/Ciro</div>
-        <div id="admKpiDebt" class="text-xl font-extrabold">0 ₺</div>
-      </div>
-      <div class="rounded-2xl border border-emerald-200 bg-white p-3.5">
-        <div class="text-[11px] font-bold text-emerald-700">Tahsilat</div>
-        <div id="admKpiPaid" class="text-xl font-extrabold text-emerald-800">0 ₺</div>
-      </div>
-      <div class="rounded-2xl border border-red-200 bg-white p-3.5">
-        <div class="text-[11px] font-bold text-red-700">Net Alacak</div>
-        <div id="admKpiBalance" class="text-xl font-extrabold text-red-800">0 ₺</div>
-      </div>
-    </section>
-
-    <!-- Cari Hareket İşle -->
-    <section class="rounded-3xl border border-amber-200 bg-white p-4 shadow-sm space-y-2.5">
-      <div class="text-xs font-extrabold uppercase text-espresso">Müşteriye Cari Hareket İşle</div>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-5">
-        <select id="ledgerPhoneSelect" class="rounded-xl border border-stone-300 bg-cream px-3 py-2 text-xs font-bold sm:col-span-2"></select>
-        <select id="ledgerTypeSelect" class="rounded-xl border border-stone-300 bg-cream px-3 py-2 text-xs font-bold">
-          <option value="tahsilat">Tahsilat (Ödeme Aldım)</option>
-          <option value="borc">Ek Borç / Devir</option>
-        </select>
-        <input id="ledgerAmountInput" type="number" min="1" placeholder="Tutar (₺)"
-          class="rounded-xl border border-stone-300 px-3 py-2 text-xs outline-none" />
-        <button type="button" onclick="addManualLedgerEntry()"
-          class="rounded-xl bg-olive px-3 py-2 text-xs font-extrabold text-white hover:bg-olive-hover">Kaydet</button>
-      </div>
-      <input id="ledgerNoteInput" type="text" placeholder="Açıklama (ör: Nakit, IBAN, eski devir)"
-        class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs outline-none" />
-    </section>
-
-    <!-- Arama & Müşteri Cari Kartları + Ekstre -->
-    <section class="rounded-3xl border border-amber-200 bg-white p-5 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex gap-2">
-          <button type="button" id="admBtnCari" onclick="switchAdminPanel('cari')"
-            class="rounded-xl bg-espresso px-3.5 py-1.5 text-xs font-bold text-white">Cari Raporlar</button>
-          <button type="button" id="admBtnOrders" onclick="switchAdminPanel('orders')"
-            class="rounded-xl border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-bold text-espresso">Siparişler</button>
-        </div>
-        <input id="adminSearchInput" type="text" oninput="renderAdminPortal()" placeholder="Ad veya telefon ara..."
-          class="w-full max-w-xs rounded-xl border border-stone-300 px-3 py-2 text-xs outline-none" />
-      </div>
-
-      <div id="adminCariGrid" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div id="adminCariCards" class="space-y-2"></div>
-        <div class="rounded-2xl border border-amber-200 bg-cream/70 p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 id="selectedStatementTitle" class="text-sm font-extrabold">Cari Ekstre</h3>
-            <span id="selectedStatementBadge" class="text-xs font-extrabold"></span>
-          </div>
-          <div id="selectedStatementList" class="space-y-1.5 text-xs"></div>
-        </div>
-      </div>
-
-      <div id="adminOrdersGrid" class="hidden space-y-2"></div>
-    </section>
-  </div>
-
   <script>
-    const ADMIN_PIN = "1234";
     const UNIT_PRICE = 180;
-    const DB_KEY = "aribas_ciftligi_portal_v1";
+    const ADMIN_PIN = "1234";
+    const DB_KEY = "aribas_rota_db_v1";
 
-    function normalizePhone(raw) {
-      const d = String(raw || "").replace(/\D/g, "");
-      if (d.startsWith("90") && d.length === 12) return "0" + d.slice(2);
-      return d;
-    }
+    const seed = {
+      stops: [
+        {
+          id: 1,
+          name: "Yıldız Bakkal",
+          address: "Ereğli Kapı Mah., Aksaray",
+          phone: "05059906801",
+          boxes: 2,
+          balance: 0,
+          delivered: false,
+          paid: false,
+          broken: 0,
+          note: ""
+        }
+      ],
+      orders: []
+    };
 
     function loadDb() {
       try {
         const raw = localStorage.getItem(DB_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (parsed && typeof parsed === "object") {
-          return {
-            customers: parsed.customers || {},
-            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            ledger: Array.isArray(parsed.ledger) ? parsed.ledger : []
-          };
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (Array.isArray(d.stops)) return { stops: d.stops, orders: Array.isArray(d.orders) ? d.orders : [] };
         }
-      } catch (e) {
-        console.warn("DB okunamadı:", e);
-      }
-      return { customers: {}, orders: [], ledger: [] };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(seed));
     }
 
     const db = loadDb();
-    let state = {
-      qty: 1,
-      activeCustomerPhone: "",
-      selectedAdminPhone: ""
-    };
+    function saveDb() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 
-    function saveDb() {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-    }
-
-    function switchGateTab(tab) {
-      const isCust = tab === "customer";
-      document.getElementById("gateCustomerBox").classList.toggle("hidden", !isCust);
-      document.getElementById("gateAdminBox").classList.toggle("hidden", isCust);
-      document.getElementById("gateTabCustomer").className = isCust
-        ? "rounded-xl bg-olive py-2.5 text-sm font-bold text-white shadow-sm transition"
-        : "rounded-xl py-2.5 text-sm font-bold text-stone-600 transition hover:text-espresso";
-      document.getElementById("gateTabAdmin").className = !isCust
-        ? "rounded-xl bg-espresso py-2.5 text-sm font-bold text-white shadow-sm transition"
-        : "rounded-xl py-2.5 text-sm font-bold text-stone-600 transition hover:text-espresso";
-    }
-
-    function toggleRegisterBox() {
-      document.getElementById("registerBox").classList.toggle("hidden");
-    }
-
-    function findCustomerByQuery(query) {
-      const q = String(query || "").trim().toLowerCase();
-      const digits = normalizePhone(q);
-      if (digits.length >= 7 && db.customers[digits]) return db.customers[digits];
-      const all = Object.values(db.customers);
-      return all.find((c) => c.phone.includes(digits) || c.name.toLowerCase().includes(q)) || null;
-    }
-
-    function enterCustomerPortal() {
-      const query = document.getElementById("gateLookupInput").value.trim();
-      const msg = document.getElementById("gateMsg");
-      if (!query) {
-        msg.textContent = "Lütfen telefon numarası veya ad soyad girin.";
-        return;
-      }
-      const cust = findCustomerByQuery(query);
-      if (!cust) {
-        msg.textContent = "Kayıt bulunamadı. 'Yeni Müşteri Kaydı' ile ekleyebilirsiniz.";
-        document.getElementById("registerBox").classList.remove("hidden");
-        if (normalizePhone(query).length >= 7) {
-          document.getElementById("regPhoneInput").value = query;
-        } else {
-          document.getElementById("regNameInput").value = query;
-        }
-        return;
-      }
-      msg.textContent = "";
-      state.activeCustomerPhone = cust.phone;
-      openScreen("customer");
-      renderCustomerPortal();
-    }
-
-    function registerNewCustomer() {
-      const name = document.getElementById("regNameInput").value.trim();
-      const phone = normalizePhone(document.getElementById("regPhoneInput").value);
-      const address = document.getElementById("regAddressInput").value.trim();
-      const msg = document.getElementById("gateMsg");
-      if (!name || phone.length < 10) {
-        msg.textContent = "Ad Soyad ve geçerli telefon numarası zorunludur.";
-        return;
-      }
-      db.customers[phone] = { phone, name, address };
-      saveDb();
-      msg.textContent = "";
-      state.activeCustomerPhone = phone;
-      openScreen("customer");
-      renderCustomerPortal();
-    }
-
-    function enterAdminPortal() {
-      const pin = document.getElementById("gatePinInput").value.trim();
-      const msg = document.getElementById("gateAdminMsg");
-      if (pin !== ADMIN_PIN) {
-        msg.textContent = "PIN hatalı. (Varsayılan: 1234)";
-        return;
-      }
-      msg.textContent = "";
-      document.getElementById("gatePinInput").value = "";
-      openScreen("admin");
-      renderAdminPortal();
-    }
-
-    function openScreen(screen) {
-      document.getElementById("gateScreen").classList.toggle("hidden", screen !== "gate");
-      document.getElementById("customerPortal").classList.toggle("hidden", screen !== "customer");
-      document.getElementById("adminPortal").classList.toggle("hidden", screen !== "admin");
-    }
-
-    function backToGate() {
-      state.activeCustomerPhone = "";
-      openScreen("gate");
-    }
-
-    function changeOrderQty(delta) {
-      state.qty = Math.max(1, state.qty + delta);
-      renderOrderSummary();
-    }
-
-    function renderOrderSummary() {
-      document.getElementById("orderQtyText").textContent = String(state.qty);
-      document.getElementById("orderEggCount").textContent = String(state.qty * 30);
-      document.getElementById("orderTotalAmount").textContent = `${state.qty * UNIT_PRICE} ₺`;
-    }
-
-    function getCustomerInfo(phone) {
-      const orders = db.orders.filter((o) => o.phone === phone);
-      const ledger = db.ledger.filter((l) => l.phone === phone);
-      const orderTotal = orders.reduce((s, o) => s + Number(o.total || 0), 0);
-      const manualDebt = ledger.filter((l) => l.type === "borc").reduce((s, l) => s + Number(l.amount || 0), 0);
-      const paid = ledger.filter((l) => l.type === "tahsilat").reduce((s, l) => s + Number(l.amount || 0), 0);
-      const boxes = orders.reduce((s, o) => s + Number(o.qty || 0), 0);
-      const debt = orderTotal + manualDebt;
-      return { phone, boxes, debt, paid, balance: debt - paid, orders, ledger };
-    }
-
-    function submitCustomerOrder() {
-      const cust = db.customers[state.activeCustomerPhone];
-      if (!cust) return;
-      const day = document.getElementById("orderPrefDay").value;
-      const note = document.getElementById("orderNote").value.trim();
-      const total = state.qty * UNIT_PRICE;
-      const orderId = Date.now();
-
-      db.orders.unshift({
-        id: orderId,
-        phone: cust.phone,
-        customerName: cust.name,
-        address: cust.address || "",
-        qty: state.qty,
-        total,
-        day,
-        note,
-        status: "Beklemede",
-        createdAt: new Date().toLocaleString("tr-TR")
+    function switchTab(tab) {
+      ["route", "orders", "cari", "settings"].forEach((t) => {
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("nav" + t[0].toUpperCase() + t.slice(1));
+        btn.className = t === tab
+          ? "flex flex-col items-center py-2.5 text-[11px] font-extrabold text-olive"
+          : "flex flex-col items-center py-2.5 text-[11px] font-bold text-stone-500";
       });
-
-      db.ledger.unshift({
-        id: orderId + 1,
-        phone: cust.phone,
-        type: "borc",
-        amount: total,
-        note: `Sipariş (${state.qty} koli · ${day})`,
-        createdAt: new Date().toLocaleString("tr-TR")
-      });
-
-      saveDb();
-      document.getElementById("orderNote").value = "";
-      state.qty = 1;
-      renderOrderSummary();
-      renderCustomerPortal();
+      if (tab === "orders") renderOrders();
+      if (tab === "cari") renderCari();
     }
 
-    function renderCustomerPortal() {
-      const cust = db.customers[state.activeCustomerPhone];
-      if (!cust) return;
-      document.getElementById("portalCustName").textContent = cust.name;
-      document.getElementById("portalCustMeta").textContent = `${cust.phone}${cust.address ? " · " + cust.address : ""}`;
+    function renderKpis() {
+      const stops = db.stops;
+      const totalBoxes = stops.reduce((s, x) => s + Number(x.boxes || 0), 0);
+      const totalAmount = stops.reduce((s, x) => s + Number(x.boxes || 0) * UNIT_PRICE, 0);
+      const deliveredCount = stops.filter((x) => x.delivered).length;
+      const collected = stops.filter((x) => x.paid).reduce((s, x) => s + Number(x.boxes || 0) * UNIT_PRICE, 0);
+      const pendingAmt = Math.max(0, totalAmount - collected);
+      const receivable = stops.reduce((s, x) => s + Math.max(0, Number(x.balance || 0) + (x.paid ? 0 : Number(x.boxes || 0) * UNIT_PRICE)), 0);
+      const debtors = stops.filter((x) => Number(x.balance || 0) > 0).length;
+      const broken = stops.reduce((s, x) => s + Number(x.broken || 0), 0);
 
-      const info = getCustomerInfo(cust.phone);
-      document.getElementById("portalDebt").textContent = `${info.debt} ₺`;
-      document.getElementById("portalPaid").textContent = `${info.paid} ₺`;
-      document.getElementById("portalBalance").textContent = `${info.balance} ₺`;
+      document.getElementById("kpiReceivable").textContent = `${receivable} ₺`;
+      document.getElementById("kpiDebtors").textContent = `${debtors} borçlu`;
+      document.getElementById("kpiBoxes").textContent = `${totalBoxes} koli`;
+      document.getElementById("kpiEggs").textContent = `${totalBoxes * 30} yumurta`;
+      document.getElementById("kpiDelivered").textContent = `${deliveredCount}/${stops.length}`;
+      document.getElementById("kpiRemaining").textContent = `${Math.max(0, stops.length - deliveredCount)} kaldı`;
+      document.getElementById("kpiCollected").textContent = `${collected} ₺`;
+      document.getElementById("kpiPendingAmt").textContent = `Bekleyen: ${pendingAmt} ₺`;
+      document.getElementById("kpiBroken").textContent = `${broken} adet`;
+    }
 
-      document.getElementById("portalOrdersList").innerHTML = info.orders.length
-        ? info.orders.map((o) => `
-            <div class="flex items-center justify-between rounded-xl border border-amber-100 bg-cream px-3.5 py-2.5">
-              <div>
-                <div class="font-bold">${o.qty} koli (${o.total} ₺) · ${escapeHtml(o.day)}</div>
-                <div class="text-xs text-stone-500">${o.createdAt}${o.note ? " · " + escapeHtml(o.note) : ""}</div>
+    function renderRoute() {
+      const q = (document.getElementById("routeSearch").value || "").trim().toLowerCase();
+      const list = db.stops.filter((s) => !q || s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q));
+      const box = document.getElementById("stopsContainer");
+
+      box.innerHTML = list.map((s, idx) => {
+        const amt = Number(s.boxes || 0) * UNIT_PRICE;
+        return `
+          <article class="rounded-2xl border border-amber-200/90 bg-white p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-espresso text-xs font-extrabold text-white">${idx + 1}</span>
+                <div>
+                  <div class="text-base font-extrabold text-espresso">${esc(s.name)}</div>
+                  <div class="text-xs text-stone-500">📍 ${esc(s.address)}</div>
+                  <div class="mt-2 flex items-center gap-2 text-xs">
+                    <span class="rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800">${s.delivered ? "Teslim Edildi" : "Bekliyor"}</span>
+                    <span class="font-semibold text-stone-500">Bakiye: ${s.balance} ₺</span>
+                  </div>
+                </div>
               </div>
-              <span class="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-olive">${escapeHtml(o.status)}</span>
+              <button type="button" onclick="deleteStop(${s.id})" class="text-xs text-stone-400 hover:text-red-600">Sil</button>
             </div>
-          `).join("")
-        : '<div class="rounded-xl bg-cream p-3 text-xs text-stone-500">Henüz siparişiniz yok.</div>';
 
-      document.getElementById("portalLedgerList").innerHTML = info.ledger.length
-        ? info.ledger.map((l) => `
-            <div class="flex items-center justify-between rounded-lg bg-stone-50 px-3 py-2">
-              <span>${l.createdAt} — ${escapeHtml(l.note)}</span>
-              <b class="${l.type === "tahsilat" ? "text-emerald-700" : "text-red-700"}">
-                ${l.type === "tahsilat" ? "-" : "+"}${l.amount} ₺
-              </b>
+            <div class="flex items-center justify-between rounded-xl bg-cream px-4 py-3">
+              <span class="text-sm font-bold text-stone-700">${s.boxes} Koli (${s.boxes * 30} yumurta)</span>
+              <span class="text-lg font-extrabold text-espresso">${amt} ₺</span>
             </div>
-          `).join("")
-        : "";
-    }
 
-    function switchAdminPanel(panel) {
-      const isCari = panel === "cari";
-      document.getElementById("adminCariGrid").classList.toggle("hidden", !isCari);
-      document.getElementById("adminOrdersGrid").classList.toggle("hidden", isCari);
-      document.getElementById("admBtnCari").className = isCari
-        ? "rounded-xl bg-espresso px-3.5 py-1.5 text-xs font-bold text-white"
-        : "rounded-xl border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-bold text-espresso";
-      document.getElementById("admBtnOrders").className = !isCari
-        ? "rounded-xl bg-espresso px-3.5 py-1.5 text-xs font-bold text-white"
-        : "rounded-xl border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-bold text-espresso";
-    }
-
-    function getAllPhones() {
-      return Array.from(new Set([
-        ...Object.keys(db.customers),
-        ...db.orders.map((o) => o.phone),
-        ...db.ledger.map((l) => l.phone)
-      ])).filter(Boolean);
-    }
-
-    function addManualLedgerEntry() {
-      const phone = document.getElementById("ledgerPhoneSelect").value;
-      const type = document.getElementById("ledgerTypeSelect").value;
-      const amount = Number(document.getElementById("ledgerAmountInput").value);
-      const note = document.getElementById("ledgerNoteInput").value.trim();
-      if (!phone || !amount || amount <= 0) {
-        alert("Müşteri seçip geçerli tutar girin.");
-        return;
-      }
-      db.ledger.unshift({
-        id: Date.now(),
-        phone,
-        type,
-        amount,
-        note: note || (type === "tahsilat" ? "Tahsilat" : "Ek Borç"),
-        createdAt: new Date().toLocaleString("tr-TR")
-      });
-      document.getElementById("ledgerAmountInput").value = "";
-      document.getElementById("ledgerNoteInput").value = "";
-      saveDb();
-      state.selectedAdminPhone = phone;
-      renderAdminPortal();
-    }
-
-    function selectAdminCustomer(phone) {
-      state.selectedAdminPhone = phone;
-      renderAdminPortal();
-    }
-
-    function updateOrderStatus(orderId, status) {
-      const t = db.orders.find((o) => o.id === orderId);
-      if (!t) return;
-      t.status = status;
-      saveDb();
-      renderAdminPortal();
-    }
-
-    function deleteOrder(orderId) {
-      db.orders = db.orders.filter((o) => o.id !== orderId);
-      db.ledger = db.ledger.filter((l) => l.id !== orderId + 1);
-      saveDb();
-      renderAdminPortal();
-    }
-
-    function renderAdminPortal() {
-      const phones = getAllPhones();
-      const q = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
-
-      const sel = document.getElementById("ledgerPhoneSelect");
-      const prev = sel.value || state.selectedAdminPhone;
-      sel.innerHTML = '<option value="">Müşteri seç...</option>' + phones.map((p) => {
-        const name = (db.customers[p] && db.customers[p].name) || "Müşteri";
-        return `<option value="${escapeAttr(p)}">${escapeHtml(name)} (${escapeHtml(p)})</option>`;
-      }).join("");
-      if (prev && phones.includes(prev)) sel.value = prev;
-
-      const infos = phones.map((p) => ({
-        name: (db.customers[p] && db.customers[p].name) || "Müşteri",
-        address: (db.customers[p] && db.customers[p].address) || "",
-        ...getCustomerInfo(p)
-      }));
-
-      const totalBoxes = infos.reduce((s, r) => s + r.boxes, 0);
-      const totalDebt = infos.reduce((s, r) => s + r.debt, 0);
-      const totalPaid = infos.reduce((s, r) => s + r.paid, 0);
-      const totalBalance = totalDebt - totalPaid;
-
-      document.getElementById("admKpiBoxes").textContent = String(totalBoxes);
-      document.getElementById("admKpiDebt").textContent = `${totalDebt} ₺`;
-      document.getElementById("admKpiPaid").textContent = `${totalPaid} ₺`;
-      document.getElementById("admKpiBalance").textContent = `${totalBalance} ₺`;
-      document.getElementById("adminMetaText").textContent = `${phones.length} müşteri · ${db.orders.length} sipariş · ${db.ledger.length} cari hareket`;
-
-      const filtered = q
-        ? infos.filter((r) => r.name.toLowerCase().includes(q) || r.phone.toLowerCase().includes(q))
-        : infos;
-
-      document.getElementById("adminCariCards").innerHTML = filtered.length
-        ? filtered.map((r) => `
-            <button type="button" onclick="selectAdminCustomer('${escapeAttr(r.phone)}')"
-              class="w-full rounded-2xl border p-3.5 text-left transition ${state.selectedAdminPhone === r.phone ? "border-olive bg-amber-50" : "border-amber-100 bg-cream hover:bg-amber-50/70"}">
-              <div class="flex items-center justify-between gap-2">
-                <div class="font-extrabold">${escapeHtml(r.name)} <span class="text-xs font-normal text-stone-500">(${escapeHtml(r.phone)})</span></div>
-                <span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${r.balance > 0 ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800"}">${r.balance} ₺</span>
-              </div>
-              <div class="mt-1 text-xs text-stone-600">${r.boxes} koli · Borç: ${r.debt} ₺ · Tahsilat: ${r.paid} ₺</div>
-            </button>
-          `).join("")
-        : '<div class="rounded-xl bg-cream p-3 text-xs text-stone-500">Kayıtlı müşteri yok.</div>';
-
-      if (!state.selectedAdminPhone && filtered[0]) state.selectedAdminPhone = filtered[0].phone;
-      const selInfo = infos.find((r) => r.phone === state.selectedAdminPhone);
-      const stTitle = document.getElementById("selectedStatementTitle");
-      const stBadge = document.getElementById("selectedStatementBadge");
-      const stList = document.getElementById("selectedStatementList");
-
-      if (!selInfo) {
-        stTitle.textContent = "Cari Ekstre";
-        stBadge.textContent = "";
-        stList.innerHTML = '<div class="text-stone-500">Müşteri seçin.</div>';
-      } else {
-        stTitle.textContent = `${selInfo.name} (${selInfo.phone})`;
-        stBadge.className = `rounded-full px-2.5 py-0.5 text-xs font-extrabold ${selInfo.balance > 0 ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800"}`;
-        stBadge.textContent = `Bakiye: ${selInfo.balance} ₺`;
-        const entries = [
-          ...selInfo.orders.map((o) => ({ id: o.id, date: o.createdAt, label: `Sipariş · ${o.qty} koli · ${o.status}`, amt: `${o.total} ₺`, cls: "text-espresso" })),
-          ...selInfo.ledger.map((l) => ({ id: l.id, date: l.createdAt, label: l.note, amt: `${l.type === "tahsilat" ? "-" : "+"}${l.amount} ₺`, cls: l.type === "tahsilat" ? "text-emerald-700" : "text-red-700" }))
-        ].sort((a, b) => b.id - a.id);
-        stList.innerHTML = entries.length
-          ? entries.map((e) => `
-              <div class="flex items-center justify-between rounded-xl border border-amber-100 bg-white px-3 py-2">
-                <div><div class="font-bold">${escapeHtml(e.label)}</div><div class="text-[11px] text-stone-500">${e.date}</div></div>
-                <div class="font-extrabold ${e.cls}">${e.amt}</div>
-              </div>
-            `).join("")
-          : '<div class="text-stone-500">Hareket yok.</div>';
-      }
-
-      const ordFiltered = q
-        ? db.orders.filter((o) => o.customerName.toLowerCase().includes(q) || o.phone.toLowerCase().includes(q))
-        : db.orders;
-      document.getElementById("adminOrdersGrid").innerHTML = ordFiltered.length
-        ? ordFiltered.map((o) => `
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-100 bg-cream px-3.5 py-2.5 text-sm">
-              <div>
-                <div class="font-bold">${escapeHtml(o.customerName)} (${escapeHtml(o.phone)}) · ${o.qty} koli · ${o.total} ₺</div>
-                <div class="text-xs text-stone-500">${escapeHtml(o.day)} · ${o.createdAt}${o.note ? " · " + escapeHtml(o.note) : ""}</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <select onchange="updateOrderStatus(${o.id}, this.value)" class="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-bold">
-                  <option value="Beklemede" ${o.status === "Beklemede" ? "selected" : ""}>Beklemede</option>
-                  <option value="Hazırlanıyor" ${o.status === "Hazırlanıyor" ? "selected" : ""}>Hazırlanıyor</option>
-                  <option value="Teslim Edildi" ${o.status === "Teslim Edildi" ? "selected" : ""}>Teslim Edildi</option>
-                </select>
-                <button type="button" onclick="deleteOrder(${o.id})" class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white">Sil</button>
-              </div>
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button type="button" onclick="toggleDelivered(${s.id})"
+                class="rounded-xl py-3 text-sm font-extrabold text-white transition ${s.delivered ? "bg-emerald-700" : "bg-olive hover:bg-olive-hover"}">
+                ✓ ${s.delivered ? "Teslim Edildi (Geri Al)" : "Teslim Edildi"}
+              </button>
+              <button type="button" onclick="togglePaid(${s.id})"
+                class="rounded-xl py-3 text-sm font-extrabold text-white transition ${s.paid ? "bg-emerald-700" : "bg-honey hover:opacity-95"}">
+                💳 ${s.paid ? "Ödendi (Geri Al)" : "Ödendi Yap"}
+              </button>
             </div>
-          `).join("")
-        : '<div class="rounded-xl bg-cream p-3 text-xs text-stone-500">Sipariş yok.</div>';
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs font-bold">
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="addBroken(${s.id})" class="text-rose-600 hover:underline">+${s.broken || 1} Kırık</button>
+                <a href="tel:${esc(s.phone)}" class="text-stone-600 hover:underline">📞 Ara</a>
+                <a href="https://maps.google.com/?q=${encodeURIComponent(s.address)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">➤ Harita</a>
+                <a href="https://wa.me/${esc(s.phone.replace(/\D/g, ""))}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:underline">💬 WhatsApp</a>
+              </div>
+              <button type="button" onclick="editNote(${s.id})" class="text-stone-400 hover:text-espresso">📎 Not</button>
+            </div>
+          </article>
+        `;
+      }).join("") || '<div class="rounded-2xl bg-white p-6 text-center text-sm text-stone-500">Durak bulunamadı.</div>';
+
+      renderKpis();
     }
 
-    function sendCustomerWhatsApp() {
-      const cust = db.customers[state.activeCustomerPhone];
-      if (!cust) return;
-      const info = getCustomerInfo(cust.phone);
-      const last = info.orders[0];
-      const text = `Arıbaş Çiftliği · ${cust.name} (${cust.phone}) · Son Sipariş: ${last ? last.qty + " koli (" + last.total + " ₺)" : "Yok"} · Bakiye: ${info.balance} ₺`;
-      window.open(`https://wa.me/905059906801?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    function toggleDelivered(id) {
+      const s = db.stops.find((x) => x.id === id);
+      if (!s) return;
+      s.delivered = !s.delivered;
+      saveDb();
+      renderRoute();
     }
 
-    function exportCariCsv() {
-      const rows = getAllPhones().map((p) => {
-        const name = (db.customers[p] && db.customers[p].name) || "Müşteri";
-        const info = getCustomerInfo(p);
-        return [name, p, info.boxes, info.debt, info.paid, info.balance].join(";");
-      });
-      const csv = "\uFEFF" + ["Musteri;Telefon;Koli;Borc_TL;Tahsilat_TL;Bakiye_TL", ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "aribas-cari-rapor.csv";
-      a.click();
-      URL.revokeObjectURL(url);
+    function togglePaid(id) {
+      const s = db.stops.find((x) => x.id === id);
+      if (!s) return;
+      s.paid = !s.paid;
+      saveDb();
+      renderRoute();
     }
 
-    function exportBackupJson() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...db }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "aribas-ciftligi-yedek.json";
-      a.click();
-      URL.revokeObjectURL(url);
+    function addBroken(id) {
+      const s = db.stops.find((x) => x.id === id);
+      if (!s) return;
+      s.broken = Number(s.broken || 0) + 1;
+      saveDb();
+      renderRoute();
     }
 
-    function importBackupJson(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(String(reader.result || "{}"));
-          if (data.customers && typeof data.customers === "object") db.customers = data.customers;
-          if (Array.isArray(data.orders)) db.orders = data.orders;
-          if (Array.isArray(data.ledger)) db.ledger = data.ledger;
-          saveDb();
-          renderAdminPortal();
-          alert("Yedek geri yüklendi.");
-        } catch (e) {
-          alert("Yedek dosyası okunamadı.");
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
+    function editNote(id) {
+      const s = db.stops.find((x) => x.id === id);
+      if (!s) return;
+      const n = prompt("Durak notu:", s.note || "");
+      if (n !== null) { s.note = n; saveDb(); renderRoute(); }
     }
 
-    function escapeHtml(text) {
-      return String(text || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    function deleteStop(id) {
+      db.stops = db.stops.filter((x) => x.id !== id);
+      saveDb();
+      renderRoute();
     }
 
-    function escapeAttr(text) {
-      return escapeHtml(text).replaceAll("'", "&#39;");
+    function openNewStopModal() { document.getElementById("newStopModal").classList.remove("hidden"); document.getElementById("newStopModal").classList.add("flex"); }
+    function closeNewStopModal() { document.getElementById("newStopModal").classList.add("hidden"); document.getElementById("newStopModal").classList.remove("flex"); }
+
+    function saveNewStop() {
+      const name = document.getElementById("stopNameInput").value.trim();
+      const address = document.getElementById("stopAddrInput").value.trim() || "Aksaray";
+      const phone = document.getElementById("stopPhoneInput").value.trim() || "05059906801";
+      const boxes = Math.max(1, Number(document.getElementById("stopBoxesInput").value || 1));
+      const balance = Math.max(0, Number(document.getElementById("stopBalanceInput").value || 0));
+      if (!name) return;
+      db.stops.push({ id: Date.now(), name, address, phone, boxes, balance, delivered: false, paid: false, broken: 0, note: "" });
+      saveDb();
+      closeNewStopModal();
+      renderRoute();
     }
+
+    function addCustomerOrder() {
+      const phone = document.getElementById("custOrderPhone").value.trim();
+      const name = document.getElementById("custOrderName").value.trim() || phone;
+      const qty = Math.max(1, Number(document.getElementById("custOrderQty").value || 1));
+      if (!phone) return;
+      db.orders.unshift({ id: Date.now(), phone, name, qty, total: qty * UNIT_PRICE, date: new Date().toLocaleString("tr-TR") });
+      const existing = db.stops.find((s) => s.phone === phone);
+      if (existing) existing.boxes += qty;
+      else db.stops.push({ id: Date.now() + 1, name, address: "Aksaray", phone, boxes: qty, balance: qty * UNIT_PRICE, delivered: false, paid: false, broken: 0, note: "" });
+      saveDb();
+      renderOrders();
+      renderRoute();
+    }
+
+    function renderOrders() {
+      document.getElementById("ordersList").innerHTML = db.orders.length
+        ? db.orders.map((o) => `<div class="flex justify-between rounded-xl bg-cream px-3.5 py-2.5"><div><b>${esc(o.name)}</b> (${esc(o.phone)}) · ${o.qty} koli · ${o.total} ₺</div><span class="text-xs text-stone-500">${o.date}</span></div>`).join("")
+        : '<div class="text-xs text-stone-500">Henüz gelen müşteri siparişi yok.</div>';
+    }
+
+    function renderCari() {
+      const sel = document.getElementById("cariStopSelect");
+      sel.innerHTML = db.stops.map((s) => `<option value="${s.id}">${esc(s.name)} (Bakiye: ${s.balance} ₺)</option>`).join("");
+      document.getElementById("cariList").innerHTML = db.stops.map((s) =>
+        `<div class="flex items-center justify-between rounded-xl bg-cream px-4 py-3"><div><b>${esc(s.name)}</b> · ${esc(s.address)}</div><span class="font-extrabold text-espresso">Bakiye: ${s.balance} ₺</span></div>`
+      ).join("");
+    }
+
+    function recordCariPayment() {
+      const id = Number(document.getElementById("cariStopSelect").value);
+      const amt = Number(document.getElementById("cariAmountInput").value || 0);
+      const s = db.stops.find((x) => x.id === id);
+      if (!s || amt <= 0) return;
+      s.balance = Math.max(0, Number(s.balance || 0) - amt);
+      document.getElementById("cariAmountInput").value = "";
+      saveDb();
+      renderCari();
+      renderRoute();
+    }
+
+    function lockAdmin() {
+      const pin = prompt("Yönetici PIN (1234):");
+      if (pin !== null && pin !== ADMIN_PIN) alert("PIN hatalı.");
+    }
+
+    function exportCsv() {
+      const lines = ["Durak;Adres;Koli;Tutar_TL;Bakiye_TL;Teslim;Odendi", ...db.stops.map((s) => [s.name, s.address, s.boxes, s.boxes * UNIT_PRICE, s.balance, s.delivered ? "Evet" : "Hayir", s.paid ? "Evet" : "Hayir"].join(";"))];
+      downloadFile("aribas-dagitim.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8;");
+    }
+
+    function exportJson() { downloadFile("aribas-yedek.json", JSON.stringify(db, null, 2), "application/json"); }
+    function importJson(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { const d = JSON.parse(String(r.result)); if (Array.isArray(d.stops)) { db.stops = d.stops; db.orders = d.orders || []; saveDb(); renderRoute(); alert("Yedek yüklendi."); } } catch (err) { alert("Hatalı JSON."); } };
+      r.readAsText(f);
+    }
+
+    function downloadFile(name, content, type) {
+      const b = new Blob([content], { type }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+    }
+
+    function esc(t) { return String(t || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"); }
 
     document.addEventListener("DOMContentLoaded", () => {
-      renderOrderSummary();
+      document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+      renderRoute();
     });
   </script>
 </body>
