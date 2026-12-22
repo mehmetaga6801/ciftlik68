@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arıbaş Çiftliği | Dağıtım & Sipariş Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF5E9',
+                        parchment: '#F3EAD8',
+                        espresso: '#3B2314',
+                        olive: {
+                            DEFAULT: '#3F6212',
+                            light: '#ECFCCB',
+                            hover: '#365314',
+                            soft: '#4D7C0F'
+                        },
+                        honey: {
+                            DEFAULT: '#B45309',
+                            light: '#FEF3C7',
+                            bright: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF5E9;
+            color: #3B2314;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .touch-btn { min-height: 46px; }
+        .card-shadow {
+            box-shadow: 0 3px 16px -4px rgba(59, 35, 20, 0.08), 0 1px 4px -1px rgba(59, 35, 20, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-espresso">
+
+    <!-- ==================== YÜKLENİYOR EKRANI ==================== -->
+    <div id="loadingScreen" class="fixed inset-0 z-50 bg-cream flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-20 h-20 rounded-full bg-parchment border-2 border-honey flex items-center justify-center shadow-md mb-4 animate-pulse">
+            <span class="text-4xl">🥚</span>
+        </div>
+        <h2 class="text-xl font-extrabold text-espresso">Arıbaş Çiftliği</h2>
+        <p class="text-xs font-semibold text-honey uppercase tracking-wider mt-0.5">Nam-ı Diğer Mehmet Ağa</p>
+        <p class="text-sm text-stone-600 mt-3" id="loadingStatus">Bağlantı kuruluyor...</p>
+    </div>
+
+    <!-- ==================== 1. AÇILIŞ / GİRİŞ EKRANI ==================== -->
+    <div id="authScreen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 py-8">
+        <div class="w-full max-w-md space-y-5">
+            <!-- Dairesel Marka Amblemi & Başlık -->
+            <div class="text-center space-y-2.5">
+                <div class="w-28 h-28 mx-auto rounded-full bg-parchment border-4 border-espresso shadow-lg flex items-center justify-center relative overflow-hidden">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="56" fill="#F3EAD8" stroke="#3B2314" stroke-width="2.5"/>
+                        <circle cx="60" cy="60" r="49" fill="none" stroke="#B45309" stroke-width="1" stroke-dasharray="3,2"/>
+                        <path d="M22 72 Q18 55 28 38" fill="none" stroke="#3F6212" stroke-width="2.5" stroke-linecap="round"/>
+                        <ellipse cx="21" cy="60" rx="4" ry="2.2" transform="rotate(-35 21 60)" fill="#4D7C0F"/>
+                        <ellipse cx="22" cy="50" rx="4" ry="2.2" transform="rotate(-30 22 50)" fill="#4D7C0F"/>
+                        <ellipse cx="25" cy="41" rx="3.5" ry="2" transform="rotate(-25 25 41)" fill="#4D7C0F"/>
+                        <path d="M98 72 Q102 55 92 38" fill="none" stroke="#3F6212" stroke-width="2.5" stroke-linecap="round"/>
+                        <ellipse cx="99" cy="60" rx="4" ry="2.2" transform="rotate(35 99 60)" fill="#4D7C0F"/>
+                        <ellipse cx="98" cy="50" rx="4" ry="2.2" transform="rotate(30 98 50)" fill="#4D7C0F"/>
+                        <ellipse cx="95" cy="41" rx="3.5" ry="2" transform="rotate(25 95 41)" fill="#4D7C0F"/>
+                        <path d="M60 22 C49 22, 42 40, 42 54 C42 66, 50 74, 60 74 C70 74, 78 66, 78 54 C78 40, 71 22, 60 22 Z" fill="#D97706" stroke="#3B2314" stroke-width="2"/>
+                        <path d="M53 35 C50 41, 49 48, 50 54" fill="none" stroke="#FEF3C7" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                        <rect x="18" y="78" width="84" height="18" rx="9" fill="#3B2314"/>
+                        <text x="60" y="90.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FAF5E9" letter-spacing="0.8">ARIBAŞ ÇİFTLİĞİ</text>
+                        <text x="60" y="106" text-anchor="middle" font-size="6.5" font-weight="700" fill="#3F6212">TAZE GEZEN TAVUK</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold text-espresso tracking-tight">Arıbaş Çiftliği</h1>
+                    <p class="text-xs font-bold text-honey uppercase tracking-widest">Nam-ı Diğer Mehmet Ağa</p>
+                    <p class="text-sm italic text-olive font-semibold mt-1">"Kökleri geçmişte, dalları gelecekte."</p>
+                </div>
+            </div>
+
+            <!-- Mod Seçim Kartı -->
+            <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-4">
+                <div class="grid grid-cols-2 gap-2 bg-parchment/70 p-1.5 rounded-2xl border border-amber-200/60">
+                    <button id="authTabCustomer" onclick="switchAuthTab('customer')"
+                        class="py-2.5 rounded-xl text-sm font-bold transition bg-olive text-white shadow-sm">
+                        Müşteri Sipariş
+                    </button>
+                    <button id="authTabAdmin" onclick="switchAuthTab('admin')"
+                        class="py-2.5 rounded-xl text-sm font-bold transition text-espresso/70 hover:text-espresso">
+                        Yönetici Girişi
+                    </button>
+                </div>
+
+                <!-- MÜŞTERİ GİRİŞ FORMU -->
+                <div id="customerAuthForm" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Telefon veya Ad Soyad</label>
+                        <input type="text" id="loginCustomerInput" placeholder="Örn: 0532 111 22 33 veya Yıldız"
+                            class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-cream/50 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-olive">
+                    </div>
+                    <button onclick="loginAsCustomer()"
+                        class="touch-btn w-full rounded-2xl bg-olive hover:bg-olive-hover text-white font-bold text-base shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-sign-in text-xl"></i> Müşteri Sipariş Portalı
+                    </button>
+
+                    <button onclick="openRegisterCustomerModal()"
+                        class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-honey border border-amber-200 font-bold text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-user-plus text-lg"></i> Yeni Müşteri Kaydı
+                    </button>
+                </div>
+
+                <!-- YÖNETİCİ GİRİŞ FORMU -->
+                <div id="adminAuthForm" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Yönetici PIN Kodu</label>
+                        <input type="password" id="adminPinInput" inputmode="numeric" maxlength="6" placeholder="••••"
+                            class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-cream/50 text-center text-2xl tracking-[0.4em] font-extrabold focus:outline-none focus:ring-2 focus:ring-honey">
+                        <p class="text-xs text-stone-500 mt-1.5 text-center">Varsayılan PIN: <strong class="text-espresso">1234</strong></p>
+                    </div>
+                    <button onclick="loginAsAdmin()"
+                        class="touch-btn w-full rounded-2xl bg-honey hover:bg-amber-800 text-white font-bold text-base shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-shield-check text-xl"></i> Yönetim Paneline Gir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Doğrudan WhatsApp İletişim Butonu -->
+            <button onclick="openFarmWhatsApp('Merhaba Arıbaş Çiftliği, gezen tavuk yumurtası hakkında bilgi almak istiyorum.')"
+                class="touch-btn w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                <span id="authWaText">WhatsApp İletişim (505 990 68 01)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. YÖNETİCİ PANELİ (4 SEKME) ==================== -->
+    <div id="adminPanel" class="hidden min-h-screen pb-24">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm">
+            <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-parchment border-2 border-espresso flex items-center justify-center text-xl shrink-0">🥚</div>
+                    <div class="min-w-0">
+                        <h1 class="text-base font-extrabold text-espresso truncate leading-tight">Arıbaş Çiftliği</h1>
+                        <p class="text-[11px] text-honey font-bold truncate" id="adminDateText">Yönetici Paneli</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="openCustomerModal()" title="Yeni Durak / Müşteri Ekle"
+                        class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-olive text-white hover:bg-olive-hover active:scale-95 transition text-xs font-bold shadow-sm">
+                        <i class="ph-bold ph-plus text-base"></i>
+                        <span class="hidden sm:inline">Yeni Durak</span>
+                    </button>
+                    <button onclick="logout()" title="Çıkış / Mod Değiştir"
+                        class="p-2 rounded-xl bg-amber-50 text-honey border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
+                        <i class="ph-bold ph-sign-out text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+            <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <div class="bg-gradient-to-br from-amber-700 to-espresso text-cream rounded-2xl p-3 shadow-sm">
+                    <div class="text-[10px] font-bold text-amber-200 uppercase">Toplam Cari Alacak</div>
+                    <div class="text-lg font-extrabold mt-0.5 leading-tight" id="kpiTotalReceivable">0 ₺</div>
+                    <div class="text-[10px] text-amber-200 mt-0.5" id="kpiDebtorCount">0 borçlu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-amber-200/70 card-shadow">
+                    <div class="text-[10px] font-bold text-stone-500 uppercase">Toplam Yük</div>
+                    <div class="text-lg font-extrabold text-espresso mt-0.5 leading-tight" id="kpiTotalPacks">0 koli</div>
+                    <div class="text-[10px] text-stone-500 mt-0.5" id="kpiTotalEggs">0 yumurta</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-lime-200 card-shadow">
+                    <div class="text-[10px] font-bold text-olive uppercase">Teslim Durak</div>
+                    <div class="text-lg font-extrabold text-olive mt-0.5 leading-tight" id="kpiDeliveredStops">0 / 0</div>
+                    <div class="text-[10px] text-stone-500 mt-0.5" id="kpiRemainingStops">0 kaldı</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-amber-200/70 card-shadow">
+                    <div class="text-[10px] font-bold text-honey uppercase">Günlük Tahsilat</div>
+                    <div class="text-lg font-extrabold text-olive mt-0.5 leading-tight" id="kpiTodayCollected">0 ₺</div>
+                    <div class="text-[10px] text-red-600 mt-0.5" id="kpiTodayPending">Bekleyen: 0 ₺</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-3 border border-red-200 card-shadow flex sm:block items-center justify-between">
+                    <div class="text-[10px] font-bold text-red-600 uppercase">Kırık Yumurta</div>
+                    <div class="text-lg font-extrabold text-red-600 sm:mt-0.5 leading-tight" id="kpiBroken">0 adet</div>
+                </div>
+            </section>
+
+            <div id="adminTabRoute" class="space-y-3">
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-lg"></i>
+                        <input type="text" id="routeSearchInput" oninput="renderAdminRoute()" placeholder="Müşteri veya mahalle ara..."
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-amber-200/80 text-sm focus:outline-none focus:ring-2 focus:ring-olive shadow-sm">
+                    </div>
+                    <button onclick="openCustomerModal()" class="px-4 rounded-2xl bg-olive text-white font-bold text-sm shadow-sm flex items-center gap-1 shrink-0 sm:hidden">
+                        <i class="ph-bold ph-plus"></i> Durak
+                    </button>
+                </div>
+                <div id="routeList" class="space-y-3"></div>
+            </div>
+
+            <div id="adminTabOrders" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-extrabold text-espresso uppercase tracking-wide">Müşteri Portalından Gelen Siparişler</h2>
+                </div>
+                <div id="ordersList" class="space-y-3"></div>
+            </div>
+
+            <div id="adminTabAccounts" class="hidden space-y-3">
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-lg"></i>
+                        <input type="text" id="accountSearchInput" oninput="renderAdminAccounts()" placeholder="Müşteri adı veya telefon ara..."
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-amber-200/80 text-sm focus:outline-none focus:ring-2 focus:ring-honey shadow-sm">
+                    </div>
+                    <button onclick="openCustomerModal()" class="px-4 py-2 rounded-2xl bg-honey hover:bg-amber-800 text-white font-bold text-sm shadow-sm flex items-center gap-1 shrink-0">
+                        <i class="ph-bold ph-plus text-lg"></i> Ekle
+                    </button>
+                </div>
+                <div id="accountsList" class="space-y-3"></div>
+            </div>
+
+            <div id="adminTabSettings" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-4">
+                    <h2 class="text-base font-extrabold text-espresso flex items-center gap-2">
+                        <i class="ph-fill ph-gear text-honey text-xl"></i> Çiftlik ve Uygulama Ayarları
+                    </h2>
+                    <form onsubmit="saveAllSettings(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Varsayılan Koli (30'lu) Fiyatı (₺)</label>
+                                <input type="number" id="setPrice" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 uppercase mb-1">WhatsApp Numarası</label>
+                                <input type="tel" id="setWhatsapp" required placeholder="5059906801" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">IBAN Bilgisi (Müşteri Portalında Görünür)</label>
+                            <input type="text" id="setIban" placeholder="TR00 0000 0000 0000 0000 0000 00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-mono text-sm font-bold focus:ring-2 focus:ring-olive outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Yönetici Giriş PIN (En az 4 hane)</label>
+                            <input type="text" id="setAdminPin" inputmode="numeric" maxlength="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-bold text-sm focus:ring-2 focus:ring-olive outline-none">
+                        </div>
+                        <button type="submit" class="touch-btn w-full rounded-2xl bg-olive hover:bg-olive-hover text-white font-bold text-sm shadow">Ayarları Kaydet</button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-3">
+                    <h2 class="text-base font-extrabold text-espresso flex items-center gap-2">
+                        <i class="ph-fill ph-file-xls text-olive text-xl"></i> Excel / CSV Raporları
+                    </h2>
+                    <p class="text-xs text-stone-500">Raporlar Türkçe karakter uyumlu (UTF-8 BOM) olarak indirilir ve doğrudan Excel'de açılır.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="exportDailyCSV()" class="touch-btn rounded-2xl bg-olive-light text-olive border border-lime-300 font-bold text-sm flex items-center justify-center gap-2 hover:bg-lime-200 transition">
+                            <i class="ph-bold ph-truck text-lg"></i> Günlük Dağıtım Raporu CSV
+                        </button>
+                        <button onclick="exportAccountsCSV()" class="touch-btn rounded-2xl bg-honey-light text-honey border border-amber-300 font-bold text-sm flex items-center justify-center gap-2 hover:bg-amber-200 transition">
+                            <i class="ph-bold ph-book-open-text text-lg"></i> Cari Bakiye Listesi CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-espresso">Gün Sonu / Yeni Gün</h3>
+                    <p class="text-xs text-stone-500">Bugünkü teslimat işaretleri ve kırık sayıları sıfırlanır; tüm müşteri cari borçları ve sipariş geçmişi korunur.</p>
+                    <button onclick="startNewDay()" class="touch-btn w-full rounded-2xl bg-parchment hover:bg-amber-100 text-espresso border border-amber-300 font-bold text-sm">
+                        Yeni Güne Başla (Borçları Koru)
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-amber-200 shadow-[0_-4px_20px_rgba(59,35,20,0.08)]">
+            <div class="max-w-3xl mx-auto px-1.5 py-2 grid grid-cols-4 gap-1">
+                <button onclick="switchAdminTab('route')" id="navAdminRoute"
+                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition bg-parchment text-espresso font-bold">
+                    <i class="ph-fill ph-truck text-xl leading-none"></i>
+                    <span class="text-[10px] sm:text-[11px] mt-1">Dağıtım Rotası</span>
+                </button>
+                <button onclick="switchAdminTab('orders')" id="navAdminOrders"
+                    class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
+                    <span id="navOrdersBadge" class="hidden absolute top-1 right-2 sm:right-8 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    <i class="ph-fill ph-bell-ringing text-xl leading-none"></i>
+                    <span class="text-[10px] sm:text-[11px] mt-1">Gelen Siparişler</span>
+                </button>
+                <button onclick="switchAdminTab('accounts')" id="navAdminAccounts"
+                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
+                    <i class="ph-fill ph-book-open-text text-xl leading-none"></i>
+                    <span class="text-[10px] sm:text-[11px] mt-1">Cari Hesaplar</span>
+                </button>
+                <button onclick="switchAdminTab('settings')" id="navAdminSettings"
+                    class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:bg-stone-100 font-semibold">
+                    <i class="ph-fill ph-gear text-xl leading-none"></i>
+                    <span class="text-[10px] sm:text-[11px] mt-1">Ayarlar & Rapor</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==================== 3. MÜŞTERİ SİPARİŞ PORTALI ==================== -->
+    <div id="customerPanel" class="hidden min-h-screen pb-14">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm">
+            <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-parchment border-2 border-olive flex items-center justify-center text-xl shrink-0">🥚</div>
+                    <div class="min-w-0">
+                        <h1 class="text-base font-extrabold text-espresso truncate" id="custPanelName">Müşteri Adı</h1>
+                        <p class="text-[11px] text-olive font-bold truncate">Arıbaş Çiftliği Müşteri Portalı</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-parchment text-espresso hover:bg-amber-100 text-xs font-bold shrink-0">
+                    <i class="ph-bold ph-sign-out text-base"></i> Çıkış
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+            <section class="rounded-3xl p-5 text-cream shadow-lg bg-gradient-to-br from-olive to-espresso">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold text-lime-200 uppercase tracking-wide">Güncel Borç Bakiyeniz</div>
+                        <div class="text-3xl font-extrabold mt-1" id="custPanelBalance">0 ₺</div>
+                    </div>
+                    <span id="custPanelBalanceBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 backdrop-blur">Bakiye Sıfır</span>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-lime-100 font-medium">
+                    <span id="custLastDeliveryText">Son teslimat: Henüz yok</span>
+                    <span id="custUnitPriceText">1 Koli = 180 ₺</span>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-3xl p-4 border border-amber-200/80 card-shadow space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-stone-500 uppercase">Ödeme / IBAN Bilgisi</div>
+                        <div class="text-xs sm:text-sm font-mono font-bold text-espresso truncate mt-0.5" id="custIbanText">Tanımlanmadı</div>
+                    </div>
+                    <button onclick="copyIban()" class="px-3.5 py-2 rounded-xl bg-parchment hover:bg-amber-100 text-espresso border border-amber-300 font-bold text-xs shrink-0 flex items-center gap-1">
+                        <i class="ph-bold ph-copy"></i> Kopyala
+                    </button>
+                </div>
+                <button onclick="sendCustomerWhatsAppToFarm()"
+                    class="touch-btn w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-xl"></i> Arıbaş Çiftliği'ne WhatsApp Mesajı / Dekont Gönder
+                </button>
+            </section>
+
+            <section class="bg-white rounded-3xl p-5 border border-amber-200/80 card-shadow space-y-4">
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-shopping-cart text-2xl text-honey"></i>
+                    <h2 class="text-lg font-extrabold text-espresso">Yeni Yumurta Siparişi</h2>
+                </div>
+
+                <div class="bg-cream rounded-2xl p-4 border border-amber-200 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-extrabold text-espresso">Koli / Viyol (30'lu)</div>
+                        <div class="text-xs text-stone-500 mt-0.5"><span id="orderEggCount">30</span> adet taze yumurta</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeOrderQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-espresso font-extrabold text-xl shadow-sm active:scale-95">-</button>
+                        <span id="orderQtyText" class="text-2xl font-extrabold text-espresso w-8 text-center">1</span>
+                        <button type="button" onclick="changeOrderQty(1)" class="w-11 h-11 rounded-xl bg-honey text-white font-extrabold text-xl shadow-sm active:scale-95">+</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">Teslimat Günü</label>
+                        <select id="orderPrefDay" class="w-full px-3 py-3 rounded-xl border border-stone-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-olive outline-none">
+                            <option value="Bugün">Bugün</option>
+                            <option value="Yarın" selected>Yarın</option>
+                            <option value="Pazartesi">Pazartesi</option>
+                            <option value="Çarşamba">Çarşamba</option>
+                            <option value="Cuma">Cuma</option>
+                            <option value="Cumartesi">Cumartesi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">Teslimat Notu</label>
+                        <input type="text" id="orderNote" placeholder="Örn: Kapıya bırakabilirsiniz"
+                            class="w-full px-3.5 py-3 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-olive outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+                    <div>
+                        <div class="text-xs text-stone-500 font-semibold">Toplam Tutar</div>
+                        <div class="text-2xl font-extrabold text-espresso" id="orderTotalAmount">180 ₺</div>
+                    </div>
+                    <button onclick="submitCustomerOrder()"
+                        class="touch-btn px-6 py-3 rounded-2xl bg-olive hover:bg-olive-hover text-white font-bold text-base shadow-md active:scale-95 transition flex items-center gap-2">
+                        <i class="ph-bold ph-paper-plane-right text-lg"></i> Sipariş Ver
+                    </button>
+                </div>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-sm font-extrabold text-espresso uppercase tracking-wide flex items-center gap-1.5">
+                    <i class="ph-bold ph-package text-honey"></i> Siparişlerim (Canlı Durum)
+                </h2>
+                <div id="custOrderHistoryList" class="space-y-2.5"></div>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-sm font-extrabold text-espresso uppercase tracking-wide flex items-center gap-1.5">
+                    <i class="ph-bold ph-receipt text-olive"></i> Son 5 Cari Hareketim
+                </h2>
+                <div id="custLast5TxList" class="space-y-2"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const box = document.getElementById("quickCustomerLoginList");
+            if (box) {
+                if (box.previousElementSibling) box.previousElementSibling.remove();
+                box.remove();
+            }
+              };
+
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
